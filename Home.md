@@ -4,9 +4,9 @@ AF.AuditTrail is an audit framework which can log every change set of Records. T
 ### How to Get ?
 
 1) Install AF.AuditTrail from nuget. 
-2) Download database script from this site and install to create tables & store procedure required for this component.
+2) Download database script from [here](https://github.com/skc-chy/AF.AuditTrail.Script) and run in target database to create tables & store procedure required for this component.
 
-!! Step by Step implementation of AF.AuditTrail
+## Step by Step implementation guide of AF.AuditTrail
 
 Open Visual studio and create a WebForm project. 
 
@@ -27,23 +27,23 @@ Add below configuration section in `<configSections></configSections>`
 
 Add below section in config file within `<Configuration></Configuration>` tag
 
-`<AFServerSection>`
-`<Elements>`
-`<add Order="1" ServerName="localhost"/>`
-`</Elements>`
-`</AFServerSection>`
+`<AFServerSection>`                                                          
+`<Elements>`                                                                        
+`<add Order="1" ServerName="localhost"/>`                                                           
+`</Elements>`                                                                      
+`</AFServerSection>`                                                                      
 
-`<AFDatabaseSection>`
-`<Elements>`
-`<add Name="AF" InitialCatalog="Database" UserID="UserID" Password="Password"/>`
-`</Elements>`
-`</AFDatabaseSection>`
+`<AFDatabaseSection>`                                                            
+`<Elements>`                                                                      
+`<add Name="AF" InitialCatalog="Database" UserID="UserID" Password="Password"/>`                              
+`</Elements>`                                                                           
+`</AFDatabaseSection>`                                                             
 
-`<AFAuditSection>`
-`<Elements>`
-`<add ConnectionStringName="AF" SchemaName="dbo"/>`
-`</Elements>`
-`</AFAuditSection>`
+`<AFAuditSection>`                                                                   
+`<Elements>`                                                                     
+`<add ConnectionStringName="AF" SchemaName="dbo"/>`                                                           
+`</Elements>`                                                                             
+`</AFAuditSection>`                                                                              
 
 
 If you want to move framework related Store procedures and Tables into different Schema instead of default Schema dbo, then specify the Schema name inside **AFAuditSection** section.
@@ -52,7 +52,7 @@ Download Database Script from **Downloads** tab and run these script on target d
 
 Now the application is ready to use the Component.
 
-I am using the same sample project which i was created for [url:AF.DataAccessor|https://afdataaccessor.codeplex.com/]. The project has one table name *Employee* which storing employee data collected through UI.
+I am using the same sample project which i was created for [AF.DataAccessor](https://github.com/skc-chy/AF.DataAccessor). The project has one table name *Employee* which storing employee data collected through UI.
 
 ### Decorate DTO class
 Open class **AuditTrailEntity** and inherit interface **IAFAuditable**. This interface will add two method in the DTO class. 
@@ -64,8 +64,8 @@ Open class **AuditTrailEntity** and inherit interface **IAFAuditable**. This int
 By default all properties of the DTO class would be considered for Auditing. If you want to exclude any property to being part of Audit; add attribute **AFAuditExclude** for that property.
 
 
-`[AFAuditExclude]`
-`public string Phone { get; set; }`
+`[AFAuditExclude]`                                                                           
+`public string Phone { get; set; }`                                                                   
 
 ### Audit Insert/Update/Delete operations
 
