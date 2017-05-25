@@ -59,7 +59,7 @@ Open class **AuditTrailEntity** and inherit interface **IAFAuditable**. This int
 
 **GetAuditPrimaryKey -** Return the primary key from this method. In case you have composite primary key, return list of keys.
 
-**GetAuditParentKey - ** This method is required when the DTO class is part of another class. For example, you have employee module and this module save data into three tables, Employee, EmployeeDetail & Address. Now you have a DTO class of Address which is part of employee record. in this class needs to send the primary key of employee record. lets say EmployeeID. In case it is independent DTO class, return empty from this method.
+**GetAuditParentKey -** This method is required when the DTO class is part of another class. For example, you have employee module and this module save data into three tables, Employee, EmployeeDetail & Address. Now you have a DTO class of Address which is part of employee record. in this class needs to send the primary key of employee record. lets say EmployeeID. In case it is independent DTO class, return empty from this method.
 
 By default all properties of the DTO class would be considered for Auditing. If you want to exclude any property to being part of Audit; add attribute **AFAuditExclude** for that property.
 
@@ -77,12 +77,12 @@ If the insert operation done successfully, then call Audit trail framework to lo
 `AFAudit.AuditTrail<AuditTrailEntity>(employeeData, new Guid("B40BCBDC-2B75-4E52-824B-093C5F1CD172"), AuditType.StringFormat, ActivityType.Insert, new Guid("702D796B-6C52-40F1-93EE-8BB004E32B2F"));`
 
 
-**First parameter -** The first parameter is object of DTO class.
-**Second parameter-** The second parameter is Audit ID. We need to define unique Audit ID for each module. 
-**Third parameter-** The third parameter is type of Audit, i.e StringFormat or XMLFormat. If it is StringFormat , then all property values will store into database in CSV format and if it is XMLFormat then whole DTO object would be serialized and stored in XML format.
-**Note : ** If XMLFormat selected, then **AFAuditExclude** attribute would be override and complete class would be stored into audit table.
-**Fourth parameter-** The fourth parameter is Activity type. i.e Insert, Update or Delete operation. 
-**Fifth parameter-** The fifth parameter is user id, who is doing the operations. The user id needs to be Guid.
+**First parameter -** The first parameter is object of DTO class.                                               
+**Second parameter-** The second parameter is Audit ID. We need to define unique Audit ID for each module.               
+**Third parameter-** The third parameter is type of Audit, i.e StringFormat or XMLFormat. If it is StringFormat , then all property values will store into database in CSV format and if it is XMLFormat then whole DTO object would be serialized and stored in XML format.                                                                                 
+**Note :** If XMLFormat selected, then **AFAuditExclude** attribute would be override and complete class would be stored into audit table.
+**Fourth parameter-** The fourth parameter is Activity type. i.e Insert, Update or Delete operation.                           
+**Fifth parameter-** The fifth parameter is user id, who is doing the operations. The user id needs to be Guid.        
 
 It is Done!
 
