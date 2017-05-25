@@ -1,7 +1,7 @@
 ## Introduction
 
-AF.AuditTrail is an audit framework which can log every change set of Records. The framework maintain history of each records similarly like TFS or SVN. 
-How to Get
+AF.AuditTrail is an audit framework which can log every change set of Records. The framework maintain history of each records similarly like TFS or SVN.                                                 
+### How to Get ?
 
 1) Install AF.AuditTrail from nuget. 
 2) Download database script from this site and install to create tables & store procedure required for this component.
