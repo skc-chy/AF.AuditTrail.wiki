@@ -31,7 +31,7 @@ This package uses AF.DataAccessor nuget package to connect to sql database.Hence
 
 Open the file AFAuditTrail.json and set section AFConnectionStringName and AFSchemaName
 
-The AFConnectionStringName is the connection string key defined in file AFDataAccessor.json. The AFSchemaName is the schema name where AuditTrail tables & store procedures are created. By default it's dbo.
+The AFConnectionStringName is the connection string key defined in file AFDataAccessor.json. The AFSchemaName is the schema name where AuditTrail tables & store procedures are created. By default it's `dbo`.
 
 Download Database Script from [here](https://github.com/skc-chy/AF.AuditTrail/blob/master/AF.AuditTrail.Sample/DBScript/SecondRun-AuditTrailScript.sql) and run the script on target database to install required tables & store procedure for AF.AuditTrail.
 
