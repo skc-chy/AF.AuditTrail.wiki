@@ -4,53 +4,38 @@ AF.AuditTrail is an audit framework which can log every change set of Records. T
 ### How to Get ?
 
 1) Install AF.AuditTrail from nuget. 
-2) Download database script from [here](https://github.com/skc-chy/AF.AuditTrail.Script) and run in target database to create tables & store procedure required for this component.
+2) Download database script from [here](https://github.com/skc-chy/AF.AuditTrail/blob/master/AF.AuditTrail.Sample/DBScript/SecondRun-AuditTrailScript.sql) and run in target database to create tables & store procedure required for this component.
 
 ## Step by Step implementation guide of AF.AuditTrail
 
-Open Visual studio and create a WebForm project. 
+Open Visual studio and create a Console Application. 
 
 Go to nuget package manager console and install AF.AuditTrail. This component has dependency on nuget package AF.DataAccessor.
 
 
 `install-package AF.AuditTrail`
 
-Add below configuration section in `<configSections></configSections>`
+The package will add below JSON files in the project:
+
+* `AFAuditTrail.json`
+* `AFDataAccessor.json`
  
+Right click on these two files and set below property:
 
-`<section name="AFServerSection" requirePermission="false" type="Architecture.Foundation.DataAccessor.Configuration.Server.AFServerSection, Architecture.Foundation.DataAccessor"/>`
+* `Build Action: Content`
+* `Copy to Output Directory : Copy always`
 
-`<section name="AFDatabaseSection" requirePermission="false" type="Architecture.Foundation.DataAccessor.Configuration.Database.AFDatabaseSection, Architecture.Foundation.DataAccessor"/>`
+![](https://github.com/skc-chy/AF.Images/blob/master/AF.AuditTrail/Step1.PNG)
 
-`<section name="AFAuditSection" requirePermission="false" type="Architecture.Foundation.AuditTrail.Configuration.AFAuditSection, Architecture.Foundation.AuditTrail"/>`
+This package uses AF.DataAccessor nuget package to connect to sql database.Hence configure AFDataAccessor.json file with sql connection string. For more information on AF.DataAccessor & it's configuration check [here](https://github.com/skc-chy/AF.DataAccessor/wiki)
 
+Open the file AFAuditTrail.json and set section AFConnectionStringName and AFSchemaName
 
-Add below section in config file within `<Configuration></Configuration>` tag
+The AFConnectionStringName is the connection string key defined in file AFDataAccessor.json. The AFSchemaName is the schema name where AuditTrail tables & store procedures are created. By default it's dbo.
 
-`<AFServerSection>`                                                          
-`<Elements>`                                                                        
-`<add Order="1" ServerName="localhost"/>`                                                           
-`</Elements>`                                                                      
-`</AFServerSection>`                                                                      
+Download Database Script from [here](https://github.com/skc-chy/AF.AuditTrail/blob/master/AF.AuditTrail.Sample/DBScript/SecondRun-AuditTrailScript.sql) and run the script on target database to install required tables & store procedure for AF.AuditTrail.
 
-`<AFDatabaseSection>`                                                            
-`<Elements>`                                                                      
-`<add Name="AF" InitialCatalog="Database" UserID="UserID" Password="Password"/>`                              
-`</Elements>`                                                                           
-`</AFDatabaseSection>`                                                             
-
-`<AFAuditSection>`                                                                   
-`<Elements>`                                                                     
-`<add ConnectionStringName="AF" SchemaName="dbo"/>`                                                           
-`</Elements>`                                                                             
-`</AFAuditSection>`                                                                              
-
-
-If you want to move framework related Store procedures and Tables into different Schema instead of default Schema dbo, then specify the Schema name inside **AFAuditSection** section.
-
-Download Database Script from **Downloads** tab and run these script on target database to install required tables & store procedure for AF.AuditTrail.
-
-Now the application is ready to use the Component.
+Now the application is ready to use the Component.                                                                   
 
 I am using the same sample project which i was created for [AF.DataAccessor](https://github.com/skc-chy/AF.DataAccessor). The project has one table name *Employee* which storing employee data collected through UI.
 
